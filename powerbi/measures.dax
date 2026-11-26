@@ -1,0 +1,169 @@
+// Measures extracted from the final PBIX. Reference text, not an executable deployment script.
+
+// Table: FactPickup | Folder: Measures
+Observed Pickup Count = COUNTROWS(FactPickup)
+
+// Table: FactPickup | Folder: Measures
+Late Pickup Count = SUM(FactPickup[LatePickupFlag])
+
+// Table: FactPickup | Folder: Measures
+Late Pickup Rate = DIVIDE(
+    [Late Pickup Count],
+    [Observed Pickup Count]
+)
+
+// Table: FactPickup | Folder: Measures
+Median Delay Minutes-Late Only = MEDIAN(FactPickup[LateDelayMinutes])
+
+// Table: FactPickup | Folder: Measures
+Total Delay Minutes = IF(
+    COALESCE([Observed Pickup Count], 0) = 0,
+    BLANK(),
+    COALESCE(
+        SUM(FactPickup[LateDelayMinutes]),
+        0
+    )
+)
+
+// Table: FactPickup | Folder: Measures
+Late Pickup Share - Overall Jilin = DIVIDE(
+    [Late Pickup Count],
+    CALCULATE(
+        [Late Pickup Count],
+        REMOVEFILTERS(DimRegion),
+        REMOVEFILTERS(DimAOI),
+        REMOVEFILTERS(DimCourier)
+    )
+)
+
+// Table: FactPickup | Folder: Measures
+Pickup Volume Share - Overall Jilin = DIVIDE(
+    [Observed Pickup Count],
+    CALCULATE(
+        [Observed Pickup Count],
+        REMOVEFILTERS(DimRegion),
+        REMOVEFILTERS(DimAOI),
+        REMOVEFILTERS(DimCourier)
+    )
+)
+
+// Table: FactPickup | Folder: Measures
+Late Pickup Share - Within Region = VAR RegionSelected =
+    HASONEVALUE(DimRegion[region_id])
+
+VAR RegionLateCount =
+    CALCULATE(
+        [Late Pickup Count],
+        REMOVEFILTERS(DimAOI),
+        REMOVEFILTERS(DimCourier),
+        ALLSELECTED(DimDate[Date])
+    )
+
+RETURN
+IF(
+    RegionSelected,
+    DIVIDE(
+        [Late Pickup Count],
+        RegionLateCount
+    ),
+    BLANK()
+)
+
+// Table: FactPickup | Folder: Measures
+Pickup Volume Share - Within Region = VAR RegionSelected =
+    HASONEVALUE(DimRegion[region_id])
+
+VAR RegionPickupCount =
+    CALCULATE(
+        [Observed Pickup Count],
+        REMOVEFILTERS(DimAOI),
+        REMOVEFILTERS(DimCourier),
+        ALLSELECTED(DimDate[Date])
+    )
+
+RETURN
+IF(
+    RegionSelected,
+    DIVIDE(
+        [Observed Pickup Count],
+        RegionPickupCount
+    ),
+    BLANK()
+)
+
+// Table: FactPickup | Folder: Measures
+Days with Late Pickups = IF(
+    ISBLANK([Observed Pickup Count]),
+    BLANK(),
+    COALESCE(
+        CALCULATE(
+            DISTINCTCOUNT(
+                FactPickup[PickupDate_Analysis]
+            ),
+            FactPickup[LatePickupFlag] = 1
+        ),
+        0
+    )
+)
+
+// Table: FactPickup | Folder: Measures
+Days with Observed Pickups = DISTINCTCOUNT(
+    FactPickup[PickupDate_Analysis]
+)
+
+// Table: FactPickup | Folder: Measures
+Overall Late Rate = CALCULATE(
+    [Late Pickup Rate],
+    REMOVEFILTERS(DimRegion),
+    REMOVEFILTERS(DimAOI),
+    REMOVEFILTERS(DimCourier)
+)
+
+// Table: FactPickup | Folder: Measures
+Late Pickup Share by Delay Group = VAR TotalLateInSelectedPeriod =
+    CALCULATE (
+        [Late Pickup Count],
+        REMOVEFILTERS (
+            FactPickup[Late Delay Group],
+            FactPickup[Late Delay Group Sort]
+        )
+    )
+RETURN
+    DIVIDE (
+        [Late Pickup Count],
+        TotalLateInSelectedPeriod
+    )
+
+// Table: FactPickup | Folder: Measures
+Regional Late Pickup Share = VAR JilinLatePickups =
+    CALCULATE (
+        [Late Pickup Count],
+        REMOVEFILTERS ( DimRegion )
+    )
+RETURN
+    IF (
+        [Observed Pickup Count] > 0,
+        DIVIDE (
+            COALESCE ( [Late Pickup Count], 0 ),
+            JilinLatePickups
+        )
+    )
+
+// Table: FactPickup | Folder: Measures
+Regional Pickup Volume Share = VAR JilinPickups =
+    CALCULATE (
+        [Observed Pickup Count],
+        REMOVEFILTERS ( DimRegion )
+    )
+RETURN
+    DIVIDE ( [Observed Pickup Count], JilinPickups )
+
+// Table: FactPickup | Folder: Measures
+Share Gap (pp) = VAR LateShare = [Regional Late Pickup Share]
+VAR PickupShare = [Regional Pickup Volume Share]
+RETURN
+    IF (
+        NOT ISBLANK ( LateShare )
+            && NOT ISBLANK ( PickupShare ),
+        100 * ( LateShare - PickupShare )
+    )

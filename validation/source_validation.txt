@@ -1,0 +1,44 @@
+Review date: 2026-11-27 (Asia/Bangkok)
+Command: python validation/verify_pickup_jl.py <external-evidence>\pickup_jl.csv
+Exit code: 0
+
+PASS | Original CSV SHA-256: ac5b9f76605b544bd19d79703d137c8656c5395dfaeeb297e3b10ea6b30c3eb1
+PASS | record count: 261801 (expected 261801)
+PASS | unique order_id: 261801 (expected 261801)
+PASS | late pickup count: 514 (expected 514)
+PASS | median late delay (min): 63.0 (expected 63)
+PASS | total late delay (min): 71025 (expected 71025)
+PASS | pickup at deadline: 38 (expected 38)
+PASS | pickup before window start: 75841 (expected 75841)
+PASS | acceptance after deadline: 2 (expected 2)
+PASS | missing acceptance GPS triplet: 81832 (expected 81832)
+PASS | missing pickup GPS triplet: 42053 (expected 42053)
+PASS | AOI identifiers reused across regions: 16 (expected 16)
+PASS | severity counts: (248, 98, 106, 45, 15, 2) (expected (248, 98, 106, 45, 15, 2))
+PASS | retained courier-day pickups: 6827 (expected 6827)
+PASS | July Jilin (N, late): (48305, 176) (expected (48305, 176))
+PASS | Region 122 July late: 72 (expected 72)
+PASS | regions: 15 (expected 15)
+PASS | months: [5, 6, 7, 8, 9, 10] (expected [5, 6, 7, 8, 9, 10])
+PASS | Region 74 (N, late): (11752, 130) (expected (11752, 130))
+PASS | Region 131 (N, late): (18939, 99) (expected (18939, 99))
+PASS | Region 131 (observed days, late days): (169, 67) (expected (169, 67))
+PASS | Region 122 (N, late): (16804, 75) (expected (16804, 75))
+PASS | Region 122 (observed days, late days): (168, 7) (expected (168, 7))
+PASS | Region 122 July 4–6 (N, late): (284, 71) (expected (284, 71))
+PASS | Region 122 July 5 (N, late): (101, 45) (expected (101, 45))
+PASS | Region 122 July 5 Courier 13636 (N, late): (62, 31) (expected (62, 31))
+PASS | ... AOI 22630 (N, late): (14, 8) (expected (14, 8))
+PASS | ... Other AOIs (N, late): (48, 23) (expected (48, 23))
+PASS | Region 131 exceeds Jilin benchmark in all 6 months
+PASS | Region 74 exceeds Jilin benchmark in all 6 months
+PASS | Ranked share gaps and four positive-gap regions
+PASS | Top-3 regions: 304/514 late (59.14%), 47495/261801 pickups (18.14%)
+Jilin monthly rate (%): 5:0.2347, 6:0.1779, 7:0.3644, 8:0.1319, 9:0.1104, 10:0.1701
+Region 131 monthly rate (%): 5:0.6914, 6:0.5758, 7:0.7926, 8:0.4095, 9:0.4832, 10:0.2571
+Region 122 monthly rate (%): 5:0.0615, 6:0.0000, 7:2.2937, 8:0.0335, 9:0.0000, 10:0.0319
+Region 74: late rate=1.1062%, late share=25.29%, volume share=4.49%, share gap=+20.80 pp
+Region 131: late rate=0.5227%, late share=19.26%, volume share=7.23%, share gap=+12.03 pp
+Region 122: late rate=0.4463%, late share=14.59%, volume share=6.42%, share gap=+8.17 pp
+PASS | All 18 website monthly table values match source calculations
+ALL VALIDATION CHECKS PASSED

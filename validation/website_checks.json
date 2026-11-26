@@ -1,0 +1,57 @@
+{
+  "browser": "Chromium 138.0.7204.101",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": false,
+      "heading_overlap": false,
+      "keyboard_skip_and_details": "passed",
+      "reduced_motion": "passed",
+      "local_http_links": "passed",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        768,
+        900
+      ],
+      "overflow": false,
+      "heading_overlap": false,
+      "keyboard_skip_and_details": "passed",
+      "reduced_motion": "passed",
+      "local_http_links": "passed",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        390,
+        900
+      ],
+      "overflow": false,
+      "heading_overlap": false,
+      "keyboard_skip_and_details": "passed",
+      "reduced_motion": "passed",
+      "local_http_links": "passed",
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        320,
+        900
+      ],
+      "overflow": false,
+      "heading_overlap": false,
+      "keyboard_skip_and_details": "passed",
+      "reduced_motion": "passed",
+      "local_http_links": "passed",
+      "page_errors": []
+    }
+  ],
+  "javascript_disabled": "passed",
+  "synthetic_embed": "passed: lazy load, keyboard activation, unavailable-report escape links",
+  "live_powerbi": "not tested; no URL supplied",
+  "accessibility_scope": "keyboard, semantic markup, reflow and reduced motion; no screen-reader or full WCAG audit"
+}

@@ -1,0 +1,19 @@
+Review date: 2026-11-27 (Asia/Bangkok)
+Command: python validation/check_package.py
+Exit code: 0
+
+PASS | PBIX identity matches supplied release manifest
+PASS | Local links: index.html
+PASS | Local links: dashboard\index.html
+PASS | Local links: NOTICE.md
+PASS | Local links: README.md
+PASS | Local links: data\README.md
+PASS | Local links: docs\acceptance.md
+PASS | Local links: docs\methodology.md
+PASS | Local links: docs\publishing.md
+PASS | Local links: docs\reproduction.md
+PASS | Local links: docs\review-findings.md
+PASS | Local links: validation\pbix-input-review.md
+PASS | Local links: validation\validation_report.md
+PASS | Required project files
+Package checks do not execute Power BI or verify the public embed.

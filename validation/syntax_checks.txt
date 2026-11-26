@@ -1,0 +1,4 @@
+Review date: 2026-11-27 (Asia/Bangkok)
+Command: python -m py_compile scripts/prepare_pickup_jl.py validation/verify_pickup_jl.py validation/check_package.py validation/test_preparation.py validation/compare_prepared_model.py validation/test_website.py
+Exit code: 0
+

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1320">
+  <meta name="description" content="An evidence-led Power BI case study of pickup-delay concentration and investigation priorities across Jilin, China.">
+  <title>LaDe-P — Pickup Delay Investigation | Case Study</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0A1320; --layer:#101E2F; --card:#152438; --card2:#182B3E; --line:#2D4054; --ink:#F4F7FA; --muted:#ADBDCE; --subtle:#8097AF; --teal:#3DD3C6; --teal-deep:#127E85; --amber:#F1B65E; --slate:#8295AE; --display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--teal)}
+    a:hover{text-decoration:none}
+    :focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+    .skip-link{position:absolute;left:16px;top:-100px;z-index:10;padding:12px;background:var(--bg)}
+    .skip-link:focus{top:12px}
+    button{font:inherit;cursor:pointer}
+    .container{width:min(1130px,calc(100% - 60px));margin:auto}
+    .topbar{position:relative;z-index:5;border-bottom:1px solid var(--line)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:82px;gap:20px}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:24px;letter-spacing:-.06em}
+    .brand-mark{width:31px;height:31px;border:2px solid var(--teal);border-radius:8px;display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:17px;letter-spacing:-.02em}
+    .brand-sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-left:10px}
+    .topnav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:13px;font-weight:650}
+    .topnav a{color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--ink)}
+    .topnav .nav-pbix{color:var(--teal)}
+    .hero{position:relative;overflow:hidden;padding:85px 0 70px;border-bottom:1px solid var(--line)}
+    .hero:after{content:"";pointer-events:none;position:absolute;width:550px;height:550px;right:-220px;top:-270px;background:radial-gradient(circle,rgba(61,211,198,.12),transparent 63%)}
+    .eyebrow{color:var(--teal);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-weight:760;letter-spacing:-.058em;font-size:clamp(40px,6vw,74px);line-height:1.08;max-width:900px;margin:22px 0 25px}
+    h1 em{font-style:normal;color:var(--teal)}
+    .lead{max-width:770px;color:#C9D5E1;font-size:clamp(16px,1.9vw,20px);line-height:1.7;margin-bottom:29px}
+    .metadata{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+    .metadata span{border:1px solid var(--line);border-radius:100px;color:var(--muted);padding:7px 13px;font-size:12px;font-weight:650}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 17px;text-decoration:none;font-size:14px;font-weight:750;min-height:45px}
+    .button.primary{background:var(--teal);color:#05212B}.button.primary:hover{background:#7CE7DC}
+    .button.secondary{color:var(--ink);border:1px solid #587087;background:#172638}.button.secondary:hover{border-color:#7F9BB6}
+    .metric-wrap{padding:0 0 40px;border-bottom:1px solid var(--line)}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:0 0 15px 15px;overflow:hidden}
+    .metric{background:var(--layer);padding:27px 24px;min-height:132px}
+    .metric .label{color:var(--muted);text-transform:uppercase;letter-spacing:.11em;font-size:11px;font-weight:800}
+    .metric .value{font-variant-numeric:tabular-nums;font-size:clamp(27px,3.5vw,39px);font-weight:780;line-height:1.2;margin:12px 0 8px;letter-spacing:-.045em}
+    .metric .value.highlight{color:var(--teal)}
+    .metric .context{font-size:12px;color:var(--subtle)}
+    section{padding:86px 0 70px;scroll-margin-top:22px}
+    .section-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:32px}
+    .section-count{font-weight:800;color:var(--teal);font-size:13px;letter-spacing:.14em;padding-top:7px;flex-shrink:0;white-space:nowrap}
+    h2{font-size:clamp(27px,3.4vw,40px);line-height:1.18;letter-spacing:-.045em;margin:0 0 13px;font-weight:770}
+    .section-lede{color:var(--muted);max-width:790px;font-size:16px;margin:0}
+    .panel{border:1px solid var(--line);border-radius:16px;background:var(--layer);overflow:hidden}
+    .panel-content{padding:30px}
+    .visual-kicker{color:var(--subtle);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:13px}
+    .panel-title{font-size:19px;letter-spacing:-.028em;line-height:1.4;margin:0 0 5px;font-weight:760}
+    .panel-subtitle{font-size:13px;color:var(--muted);margin:0 0 25px}
+    .legend{display:flex;gap:16px 26px;flex-wrap:wrap;color:#CAD4E0;font-size:12px;margin-bottom:25px;font-weight:600}
+    .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:middle}
+    .region-group{border-top:1px solid #283C51;padding:20px 0}
+    .region-group:first-of-type{border-top:0}
+    .region-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;font-size:14px}
+    .gap{color:var(--amber);font-weight:760;font-variant-numeric:tabular-nums}
+    .gap-clarify{font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}
+    .compare-row{display:grid;grid-template-columns:102px 1fr 65px;gap:12px;align-items:center;min-height:31px}
+    .swatch-label{color:var(--muted);font-size:11px}
+    .bar-track{background:#24364A;border-radius:5px;height:14px;overflow:hidden}
+    .bar-fill{display:block;height:100%;border-radius:5px}
+    .bar-fill.teal{background:var(--teal)}.bar-fill.slate{background:var(--slate)}
+    .compare-row strong{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+    .footnote{font-size:12px;color:var(--subtle);margin:16px 0 0}
+    .insight{border-left:3px solid var(--teal);background:#15293B;padding:20px 23px;border-radius:0 12px 12px 0;margin-top:20px;display:grid;grid-template-columns:170px 1fr;gap:18px}
+    .insight .title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:800}
+    .insight p{color:#D2DDE8;margin:0;font-size:14px;line-height:1.7}
+    .insight strong{color:#F6F8FA}
+    .section-numbered{border-bottom:1px solid var(--line)}
+    .two-column{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:stretch}
+    .two-column>.panel{min-width:0}
+    .chart-scroll{overflow-x:auto;max-width:100%;scrollbar-color:#66839B transparent}
+    .monthly-svg{display:block;min-width:650px;width:100%;height:auto}
+    .stat-stack{display:flex;flex-direction:column;gap:15px}
+    .stat-card{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:21px;flex:1}
+    .stat-card .num{font-size:36px;line-height:1.15;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin:9px 0}
+    .stat-card.teal .num{color:var(--teal)}.stat-card.amber .num{color:var(--amber)}
+    .stat-card .k{font-size:12px;font-weight:750;color:#D3DFE9}
+    .stat-card .d{font-size:12px;color:var(--muted);margin:0}
+    details{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+    summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:12px;list-style:none}
+    summary::before{content:"+ ";font-size:16px;color:var(--teal)}details[open] summary::before{content:"− "}
+    .table-scroll{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;margin-top:12px;color:#D6E1EB;font-size:13px}
+    th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+    thead th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .mini-data td:not(:first-child){font-variant-numeric:tabular-nums;text-align:right}.mini-data th:not(:first-child){text-align:right}
+    .aoi-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px}
+    .aoi-row{margin-top:26px}
+    .aoi-header{display:flex;justify-content:space-between;gap:15px;margin-bottom:8px;font-size:14px}
+    .aoi-header strong{font-weight:760}
+    .aoi-header .counts{color:#D2DFE9;font-variant-numeric:tabular-nums;font-size:12px}
+    .stacked{height:27px;width:100%;display:flex;border-radius:7px;overflow:hidden;background:#223349}
+    .stacked .late{background:var(--teal)}.stacked .ontime{background:var(--slate)}
+    .aoi-percent{color:var(--muted);font-size:12px;margin-top:6px}
+    .definition{margin-top:16px;color:var(--subtle);font-size:12px}
+    .reading{display:flex;gap:11px;align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap}
+    .reading i{width:12px;height:12px;display:inline-block;border-radius:2px;margin-right:4px;vertical-align:-1px}
+    .mini-facts{display:flex;flex-direction:column;gap:14px;height:100%}
+    .mini-fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;flex:1}
+    .mini-fact strong{display:block;font-size:30px;font-weight:780;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.2}
+    .mini-fact p{font-size:12px;color:var(--muted);margin:8px 0 0}
+    .decision-table{background:var(--layer);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+    .decision-table table{margin:0}
+    .decision-table thead{background:#192B41}
+    .decision-table th,.decision-table td{padding:18px 22px;vertical-align:top}
+    .decision-table td:first-child{color:var(--ink);font-weight:740;white-space:nowrap}
+    .decision-table tbody tr:last-child td{border-bottom:0}
+    .endnote{color:var(--muted);margin:22px 0 0;font-size:13px}
+    .closing{padding:62px 0 78px;background:#0D1928;border-top:1px solid var(--line)}
+    .closing-layout{display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .closing h2{max-width:610px}
+    .closing p{font-size:15px;color:var(--muted);max-width:700px;margin:0}
+    footer{border-top:1px solid var(--line);padding:29px 0 47px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-inner p{color:var(--subtle);font-size:12px;line-height:1.8;max-width:720px;margin:0}
+    .footer-inner a{color:var(--muted)}
+    @media(max-width:950px){.two-column{grid-template-columns:1fr}.stat-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.aoi-grid{grid-template-columns:1fr}.metric{padding:22px 19px}.metric .value{font-size:30px}}
+    @media(max-width:680px){.container{width:min(100% - 32px,1130px)}.topbar-inner{padding:14px 0;align-items:flex-start;flex-direction:column;gap:12px}.topnav{gap:15px;font-size:12px}.brand-sub{font-size:9px}.hero{padding:55px 0 50px}h1{font-size:clamp(36px,9vw,52px)}.lead{font-size:16px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-height:123px;padding:18px 14px}.metric .value{font-size:29px}.metric .label{font-size:10px}section{padding:62px 0 52px}.section-head{gap:11px}.section-count{min-width:29px}.panel-content{padding:18px}.panel-title{font-size:17px}.insight{grid-template-columns:1fr;gap:6px;padding:16px}.compare-row{grid-template-columns:81px minmax(0,1fr) 55px;gap:8px}.swatch-label{font-size:10px}.compare-row strong{font-size:11px}.stat-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{padding:15px}.stat-card .num{font-size:28px}.decision-table th,.decision-table td{padding:13px;white-space:normal}.decision-table td:first-child{white-space:normal}.closing-layout{align-items:flex-start;flex-direction:column}.footer-inner{flex-direction:column}}
+    @media(max-width:400px){.stat-stack{grid-template-columns:1fr}.gap-clarify{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white;color:#111}.hero,.closing{padding:25px 0}.topnav{display:none}.panel,.stat-card,.metric{break-inside:avoid}.monthly-svg{min-width:0}}
+  
+    @media(max-width:680px){.section-head{flex-direction:column;gap:8px}.section-count{padding:0}.topnav a{display:inline-flex;align-items:center;min-height:32px}.aoi-header{flex-wrap:wrap;gap:4px 12px}}
+    .report-frame{width:100%;aspect-ratio:16/10;min-height:420px;border:0;background:var(--layer);display:block}
+    .report-fallback{padding:35px;border:1px solid var(--line);border-radius:15px;background:var(--layer)}
+    [hidden]{display:none!important}
+    .report-note{color:var(--muted);font-size:13px;margin-top:16px}
+    </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="LaDe-P, back to top"><span class="brand-mark" aria-hidden="true">L</span><span>LaDe-P <span class="brand-sub">Pickup Analytics</span></span></a>
+      <nav class="topnav" aria-label="On-page navigation">
+        <a href="#powerbi">Power BI report</a><a href="#findings">Evidence</a><a href="#decision">Investigation scope</a><a href="#about">Notes &amp; sources</a><a class="nav-pbix" href="LaDe_Pickup_Investigation.pbix">Power BI file ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" tabindex="-1">
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">LaDe-P / Jilin, China / Pickup operations case study</div>
+        <h1>Where should we investigate <em>pickup delays?</em></h1>
+        <p class="lead">A low overall delay rate conceals very different regional patterns. This analysis separates <strong>recurring performance gaps</strong> from <strong>short incident clusters</strong>, then narrows the records worth investigating.</p>
+        <div class="metadata"><span>LAST-MILE LOGISTICS</span><span>MAY–OCTOBER · YEAR UNAVAILABLE</span><span>DESCRIPTIVE &amp; DIAGNOSTIC ANALYTICS</span></div>
+        <div class="hero-actions"><a class="button primary" href="#powerbi">Explore the Power BI report ↓</a><a class="button secondary" href="#findings">Read the case study ↓</a><a class="button secondary" href="LaDe_Pickup_Investigation.pbix">Get the Power BI report ↗</a></div>
+      </div>
+    </div>
+
+    <div class="metric-wrap">
+      <div class="container">
+        <div class="metric-grid" aria-label="Observed Jilin pickup performance">
+          <div class="metric"><div class="label">Observed pickups</div><div class="value">261,801</div><div class="context">15 regions analyzed</div></div>
+          <div class="metric"><div class="label">Late pickup rate</div><div class="value highlight">0.1963%</div><div class="context">Full-period Jilin benchmark</div></div>
+          <div class="metric"><div class="label">Late pickups</div><div class="value">514</div><div class="context">Deadline exceeded</div></div>
+          <div class="metric"><div class="label">Median late delay</div><div class="value">63 <span style="font-size:.46em;color:var(--muted)">min</span></div><div class="context">Late pickups only</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <section id="powerbi" aria-labelledby="powerbi-heading">
+      <div class="container">
+        <div class="section-head"><span class="section-count">REPORT</span><div><h2 id="powerbi-heading">Explore pickup delay patterns.</h2><p class="section-lede">Four analytical pages: overall performance, regional concentration, delay persistence and operational drill-down.</p></div></div>
+        <div id="report-fallback" class="report-fallback"><h3>Power BI report</h3><p>The report is available as a Power BI Desktop file. The interactive web version is not connected on this page.</p><a class="button primary" href="LaDe_Pickup_Investigation.pbix" download>Download the Power BI report</a></div>
+        <div id="embed-controls" hidden><button class="button primary" type="button" id="load-report">Load interactive Power BI report</button><p class="report-note">The report loads from Microsoft Power BI. Case-study figures below remain fixed when report filters change.</p></div>
+        <div id="report-host"></div>
+        <p id="embed-links" hidden class="report-note"><a id="open-report" target="_blank" rel="noopener noreferrer">Open report in a separate tab ↗</a> · <a href="LaDe_Pickup_Investigation.pbix" download>Download PBIX</a><br>If the report stays blank or displays an error, use the separate-tab link or download the PBIX. On small screens, the separate tab provides more room. Loading an iframe does not confirm report availability.</p>
+      </div>
+    </section>
+
+    <section class="section-numbered" id="findings" aria-labelledby="finding-1">
+      <div class="container">
+        <div class="section-head"><span class="section-count">01 / 03</span><div><h2 id="finding-1">Late pickups cluster beyond regional volume.</h2><p class="section-lede">Three regions generate <strong style="color:var(--ink)">59.14%</strong> of all late pickups, despite representing only <strong style="color:var(--ink)">18.14%</strong> of observed pickup volume.</p></div></div>
+        <div class="panel"><div class="panel-content">
+          <div class="visual-kicker">Evidence 01 · Regional share comparison</div>
+          <h3 class="panel-title">Share of late pickups vs. share of pickup volume</h3>
+          <p class="panel-subtitle">Percent of the Jilin total, May–October · Both bars use the same 0–30% scale.</p>
+          <div class="legend"><span><i style="background:var(--teal)"></i>Late pickup share</span><span><i style="background:var(--slate)"></i>Pickup volume share</span></div>
+          <div class="region-group" role="group" aria-label="Region 74: late pickup share 25.29 percent, pickup volume share 4.49 percent, gap plus 20.80 percentage points">
+      <div class="region-heading"><b>Region 74</b><span class="gap">+20.80 pp <span class="gap-clarify">share gap</span></span></div>
+      <div class="compare-row"><span class="swatch-label late-label">Late share</span><div class="bar-track"><span class="bar-fill teal" style="width:84.3061%"></span></div><strong>25.29%</strong></div>
+      <div class="compare-row"><span class="swatch-label volume-label">Pickup share</span><div class="bar-track"><span class="bar-fill slate" style="width:14.9630%"></span></div><strong>4.49%</strong></div>
+    </div>
+<div class="region-group" role="group" aria-label="Region 131: late pickup share 19.26 percent, pickup volume share 7.23 percent, gap plus 12.03 percentage points">
+      <div class="region-heading"><b>Region 131</b><span class="gap">+12.03 pp <span class="gap-clarify">share gap</span></span></div>
+      <div class="compare-row"><span class="swatch-label late-label">Late share</span><div class="bar-track"><span class="bar-fill teal" style="width:64.2023%"></span></div><strong>19.26%</strong></div>
+      <div class="compare-row"><span class="swatch-label volume-label">Pickup share</span><div class="bar-track"><span class="bar-fill slate" style="width:24.1137%"></span></div><strong>7.23%</strong></div>
+    </div>
+<div class="region-group" role="group" aria-label="Region 122: late pickup share 14.59 percent, pickup volume share 6.42 percent, gap plus 8.17 percentage points">
+      <div class="region-heading"><b>Region 122</b><span class="gap">+8.17 pp <span class="gap-clarify">share gap</span></span></div>
+      <div class="compare-row"><span class="swatch-label late-label">Late share</span><div class="bar-track"><span class="bar-fill teal" style="width:48.6381%"></span></div><strong>14.59%</strong></div>
+      <div class="compare-row"><span class="swatch-label volume-label">Pickup share</span><div class="bar-track"><span class="bar-fill slate" style="width:21.3954%"></span></div><strong>6.42%</strong></div>
+    </div>
+          <p class="footnote">Positive share gap (pp) = late pickup share − pickup volume share. These are the three largest positive share gaps among all 15 regions. Region 91 also has a positive gap. Shares are relative contributions, not an SLA score or an investigation priority ranking.</p>
+        </div></div>
+        <div class="insight"><span class="title">What it changes</span><p><strong>Region 74 warrants closer examination</strong>: it represents 25.29% of Jilin's late pickups but only 4.49% of its pickup workload. Regional volume alone would not reveal that imbalance.</p></div>
+      </div>
+    </section>
+
+    <section class="section-numbered" id="temporal" aria-labelledby="finding-2">
+      <div class="container">
+        <div class="section-head"><span class="section-count">02 / 03</span><div><h2 id="finding-2">The same regional ranking can hide different time patterns.</h2><p class="section-lede">Region 131 remains above the Jilin benchmark throughout the period. Region 122's elevation, by contrast, is driven largely by a July spike.</p></div></div>
+        <div class="two-column">
+          <div class="panel"><div class="panel-content">
+            <div class="visual-kicker">Evidence 02 · Monthly late pickup rate</div>
+            <h3 class="panel-title">Recurring gap vs. concentrated month</h3>
+            <p class="panel-subtitle">Monthly late rate (%) · Actual month-level values derived from observed pickups.</p>
+            <div class="legend"><span><i style="background:var(--teal)"></i>Region 131</span><span><i style="background:var(--amber)"></i>Region 122</span><span><i style="background:var(--slate)"></i>Jilin overall</span></div>
+            <div class="chart-scroll" tabindex="0" aria-label="Scrollable monthly late rate chart on small screens"><svg class="monthly-svg" viewBox="0 0 920 362" role="img" aria-label="Line chart of monthly late pickup rates. Region 131 exceeds Jilin every month. Region 122 has a July spike of 2.29 percent.">
+<title>Monthly pickup late rates, May to October</title>
+<desc>Monthly Jilin benchmark, Region 131 and Region 122, calculated from the fixed Jilin sample. Region 131 is above the benchmark in all six months, whereas Region 122 spikes to 2.2937 percent in July.</desc>
+<rect x="337.8" y="35" width="110" height="245" rx="10" fill="#EAB769" opacity="0.055"/>
+<line x1="78" y1="280.0" x2="865" y2="280.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="284.0" text-anchor="end" fill="#A9B9CA" font-size="13">0%</text>
+<line x1="78" y1="231.0" x2="865" y2="231.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="235.0" text-anchor="end" fill="#A9B9CA" font-size="13">0.5%</text>
+<line x1="78" y1="182.0" x2="865" y2="182.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="186.0" text-anchor="end" fill="#A9B9CA" font-size="13">1%</text>
+<line x1="78" y1="133.0" x2="865" y2="133.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="137.0" text-anchor="end" fill="#A9B9CA" font-size="13">1.5%</text>
+<line x1="78" y1="84.0" x2="865" y2="84.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="88.0" text-anchor="end" fill="#A9B9CA" font-size="13">2%</text>
+<line x1="78" y1="35.0" x2="865" y2="35.0" stroke="#304154" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="61" y="39.0" text-anchor="end" fill="#A9B9CA" font-size="13">2.5%</text>
+<text x="78.0" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">MAY</text>
+<text x="235.4" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">JUN</text>
+<text x="392.8" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">JUL</text>
+<text x="550.2" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">AUG</text>
+<text x="707.6" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">SEP</text>
+<text x="865.0" y="311" text-anchor="middle" fill="#A9B9CA" font-size="13" letter-spacing="1.4">OCT</text>
+<polyline points="78.00,257.00 235.40,262.56 392.80,244.29 550.20,267.07 707.60,269.18 865.00,263.33" fill="none" stroke="#8295AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.00" cy="257.00" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — May: 0.2347%</title></circle>
+<circle cx="235.40" cy="262.56" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — June: 0.1779%</title></circle>
+<circle cx="392.80" cy="244.29" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — July: 0.3644%</title></circle>
+<circle cx="550.20" cy="267.07" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — August: 0.1319%</title></circle>
+<circle cx="707.60" cy="269.18" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — September: 0.1104%</title></circle>
+<circle cx="865.00" cy="263.33" r="5" fill="#8295AE" stroke="#132238" stroke-width="2"><title>Jilin overall — October: 0.1701%</title></circle>
+<polyline points="78.00,212.24 235.40,223.57 392.80,202.32 550.20,239.87 707.60,232.64 865.00,254.80" fill="none" stroke="#3DD3C6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.00" cy="212.24" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — May: 0.6914%</title></circle>
+<circle cx="235.40" cy="223.57" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — June: 0.5758%</title></circle>
+<circle cx="392.80" cy="202.32" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — July: 0.7926%</title></circle>
+<circle cx="550.20" cy="239.87" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — August: 0.4095%</title></circle>
+<circle cx="707.60" cy="232.64" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — September: 0.4832%</title></circle>
+<circle cx="865.00" cy="254.80" r="5" fill="#3DD3C6" stroke="#132238" stroke-width="2"><title>Region 131 — October: 0.2571%</title></circle>
+<polyline points="78.00,273.97 235.40,280.00 392.80,55.22 550.20,276.72 707.60,280.00 865.00,276.87" fill="none" stroke="#F1B65E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.00" cy="273.97" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — May: 0.0615%</title></circle>
+<circle cx="235.40" cy="280.00" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — June: 0.0000%</title></circle>
+<circle cx="392.80" cy="55.22" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — July: 2.2937%</title></circle>
+<circle cx="550.20" cy="276.72" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — August: 0.0335%</title></circle>
+<circle cx="707.60" cy="280.00" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — September: 0.0000%</title></circle>
+<circle cx="865.00" cy="276.87" r="5" fill="#F1B65E" stroke="#132238" stroke-width="2"><title>Region 122 — October: 0.0319%</title></circle>
+<text x="405.8" y="42.2" fill="#F1B65E" font-size="16" font-weight="700">2.29%</text>
+<text x="77" y="339" fill="#8193AB" font-size="12">Rate = late pickups ÷ observed pickups within each month and geography.</text>
+</svg></div>
+            <p class="footnote">On small screens, scroll the chart horizontally or open the monthly data table below.</p>
+            <details><summary>View the underlying monthly rates</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Monthly late rates"><table class="mini-data"><caption>Late pickups / observed pickups, by month (%)</caption><thead><tr><th scope="col">Month</th><th scope="col">Jilin</th><th scope="col">Region 131</th><th scope="col">Region 122</th></tr></thead><tbody><tr><th scope="row">May</th><td>0.2347%</td><td>0.6914%</td><td>0.0615%</td></tr>
+<tr><th scope="row">June</th><td>0.1779%</td><td>0.5758%</td><td>0.0000%</td></tr>
+<tr><th scope="row">July</th><td>0.3644%</td><td>0.7926%</td><td>2.2937%</td></tr>
+<tr><th scope="row">August</th><td>0.1319%</td><td>0.4095%</td><td>0.0335%</td></tr>
+<tr><th scope="row">September</th><td>0.1104%</td><td>0.4832%</td><td>0.0000%</td></tr>
+<tr><th scope="row">October</th><td>0.1701%</td><td>0.2571%</td><td>0.0319%</td></tr></tbody></table></div></details>
+          </div></div>
+          <aside class="stat-stack" aria-label="Temporal pattern interpretation">
+            <div class="stat-card teal"><div class="k">Region 131 · recurring relative gap</div><div class="num">6 / 6</div><p class="d">Months above Jilin's corresponding monthly benchmark; late pickups on 67 of 169 observed days.</p></div>
+            <div class="stat-card amber"><div class="k">Region 122 · incident cluster</div><div class="num">71 / 75</div><p class="d">Late pickups concentrated on 4–6 July (94.67% of Region 122's late events); only 7 of 168 days had late pickups.</p></div>
+          </aside>
+        </div>
+        <div class="insight"><span class="title">What it changes</span><p><strong>Different investigation scopes are needed.</strong> Region 131 merits a cross-month review of repeated AOI/courier-day patterns; Region 122 merits a focused look at 4–6 July. Above-benchmark results do not, by themselves, prove a persistent root cause.</p></div>
+      </div>
+    </section>
+
+    <section class="section-numbered" id="drilldown" aria-labelledby="finding-3">
+      <div class="container">
+        <div class="section-head"><span class="section-count">03 / 03</span><div><h2 id="finding-3">The incident can be narrowed to a courier–day across multiple AOIs.</h2><p class="section-lede">On 5 July in Region 122, Courier 13636 recorded 31 late pickups in 62 observed pickups. Late events occurred both within AOI 22630 and across other AOIs.</p></div></div>
+        <div class="aoi-grid">
+          <div class="panel"><div class="panel-content">
+            <div class="visual-kicker">Evidence 03 · Region 122 / 5 July / Courier 13636</div>
+            <h3 class="panel-title">Late vs. non-late pickups by AOI scope</h3>
+            <p class="panel-subtitle">Stacked bars show each group's actual count split, normalized to 100% within that group.</p>
+            <div class="reading"><span><i style="background:var(--teal)"></i>Late</span><span><i style="background:var(--slate)"></i>Non-late</span></div>
+            <div class="aoi-row" role="img" aria-label="AOI 22630: 8 of 14 pickups late, 6 non-late, 57.14 percent late rate">
+              <div class="aoi-header"><strong>AOI 22630</strong><span class="counts">8 late / 14 pickups</span></div>
+              <div class="stacked"><div class="late" style="width:57.142857%"></div><div class="ontime" style="width:42.857143%"></div></div>
+              <div class="aoi-percent">57.14% late</div>
+            </div>
+            <div class="aoi-row" role="img" aria-label="Other AOIs combined: 23 of 48 pickups late, 25 non-late, 47.92 percent late rate">
+              <div class="aoi-header"><strong>Other AOIs combined</strong><span class="counts">23 late / 48 pickups</span></div>
+              <div class="stacked"><div class="late" style="width:47.916667%"></div><div class="ontime" style="width:52.083333%"></div></div>
+              <div class="aoi-percent">47.92% late</div>
+            </div>
+            <div class="aoi-row" role="img" aria-label="Total for Courier 13636: 31 of 62 pickups late, 31 non-late, 50 percent late rate">
+              <div class="aoi-header"><strong>Courier–day total</strong><span class="counts">31 late / 62 pickups</span></div>
+              <div class="stacked"><div class="late" style="width:50%"></div><div class="ontime" style="width:50%"></div></div>
+              <div class="aoi-percent">50.00% late</div>
+            </div>
+            <p class="definition">The two AOI groups partition the courier–day total (14 + 48 = 62 pickups; 8 + 23 = 31 late). Non-late means the window-end deadline was not exceeded; it includes early pickups and does not establish full appointment-window compliance. This chart does not establish individual fault.</p>
+          </div></div>
+          <aside class="mini-facts" aria-label="Operational drill-down context">
+            <div class="mini-fact"><div class="visual-kicker">Region 122 · 5 July</div><strong>45 / 101</strong><p>Late / observed pickups across the Region on this day.</p></div>
+            <div class="mini-fact"><div class="visual-kicker">Courier 13636 · Share of day's late</div><strong style="color:var(--teal)">68.89%</strong><p>31 of 45 late pickups in the Region, alongside 62 of 101 total pickups (61.39% of workload).</p></div>
+          </aside>
+        </div>
+        <div class="insight"><span class="title">What it changes</span><p><strong>Start with a defined courier–day record set</strong> and examine deadline timing, assignment sequence, and activity across AOIs. The observed pattern supports a targeted review—not a conclusion about courier responsibility or an AOI-level cause.</p></div>
+      </div>
+    </section>
+
+    <section id="decision" aria-labelledby="decision-heading">
+      <div class="container">
+        <div class="section-head"><span class="section-count">NEXT</span><div><h2 id="decision-heading">From evidence to investigation scope.</h2><p class="section-lede">The evidence suggests where to begin looking. It does not provide a validated numeric ranking of operational interventions.</p></div></div>
+        <div class="decision-table"><div class="table-scroll"><table><thead><tr><th scope="col">Investigation candidate</th><th scope="col">Suggested first check</th></tr></thead><tbody>
+          <tr><td>Region 74</td><td>Separate recurring AOI/courier–day patterns from its highest-count daily spikes.</td></tr>
+          <tr><td>Region 131</td><td>Identify AOIs and courier–day groups showing repeated late patterns across months.</td></tr>
+          <tr><td>Region 122 · 4–6 July</td><td>Review recorded pickup windows, assignments, and event timing within the three-day cluster.</td></tr>
+          <tr><td>Region 122 · 5 July · Courier 13636</td><td>Inspect the sequence and timing of its 62 pickups across AOIs, alongside other courier–day groups active that day.</td></tr>
+        </tbody></table></div></div>
+        <p class="endnote">These are nested investigation scopes, not four independent priorities. Intervention order would require additional evidence about customer impact, service criticality, operational cost, and available resources.</p>
+        <p class="endnote">In SQ4, the Power BI courier–day table retains groups with at least one late pickup. Source recomputation across these groups, with all regions and months selected, gives 514 / 6,827 (7.5289%); confirm the displayed report total separately. This subset differs from the city population; the city baseline remains 514 / 261,801 (0.1963%). An AOI selection further narrows each row. See the <a href="../docs/methodology.md">methodology and filter scope</a>.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="about" aria-labelledby="about-heading">
+      <div class="container closing-layout"><div><div class="eyebrow">A diagnostic case study, not a causal claim</div><h2 id="about-heading">A clearer starting point for operational investigation.</h2><p>These findings describe a fixed May–October snapshot in Jilin. The source does not establish the actual operating year; 2000 is only a technical date anchor used in the Power BI model. The benchmark is an observed late rate, not an SLA. No operational improvements, savings, or root causes are claimed.</p></div><div><a class="button primary" href="LaDe_Pickup_Investigation.pbix">Explore the PBIX ↗</a></div></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><p>LaDe-P · Independent pickup operations analysis · The case-study figures are a fixed May–October snapshot, independent of report selections. Derived from the prepared Jilin pickup subset. Source: <a href="https://huggingface.co/datasets/Cainiao-AI/LaDe-P" target="_blank" rel="noopener noreferrer">Cainiao LaDe-P dataset ↗</a> · <a href="https://arxiv.org/abs/2306.10675" target="_blank" rel="noopener noreferrer">Original research ↗</a>.</p><p><a class="repository-link" href="../README.md">Project documentation</a> · Structure inspired by <a href="https://github.com/alexbiuckians/RouteCast" target="_blank" rel="noopener noreferrer">RouteCast</a>; presentation and visualization implemented independently.</p></div></footer>
+<script src="../site-config.js"></script><script src="../assets/report.js"></script>
+</body>
+</html>

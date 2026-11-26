@@ -1,0 +1,30 @@
+// Calculated tables extracted from the final PBIX. Reference text, not an executable deployment script.
+
+// Table: DimDate | Folder: 
+DimDate = ADDCOLUMNS(
+    CALENDAR(
+        MIN(FactPickup[PickupDate_Analysis]),
+        MAX(FactPickup[PickupDate_Analysis])
+    ),
+    "MonthNumber", MONTH([Date]),
+    "MonthName", FORMAT([Date], "MMM"),
+    "MonthDay", FORMAT([Date], "dd MMM")
+)
+
+// Table: DimRegion | Folder: 
+DimRegion = DISTINCT(
+    FactPickup[region_id]
+)
+
+// Table: DimAOI | Folder: 
+DimAOI = SUMMARIZE(
+    FactPickup,
+    FactPickup[RegionAOIKey],
+    FactPickup[region_id],
+    FactPickup[aoi_id]
+)
+
+// Table: DimCourier | Folder: 
+DimCourier = DISTINCT(
+    FactPickup[courier_id]
+)

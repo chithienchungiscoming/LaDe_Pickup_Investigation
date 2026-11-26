@@ -1,0 +1,14 @@
+Review date: 2026-11-27 (Asia/Bangkok)
+Command: python validation/compare_prepared_model.py dashboard/LaDe_Pickup_Investigation.pbix <external-evidence>\prepared.csv
+Exit code: 0
+
+PASS | AcceptDateTime_Analysis: 261,801 rows match
+PASS | WindowStartDateTime_Analysis: 261,801 rows match
+PASS | WindowEndDateTime_Analysis: 261,801 rows match
+PASS | PickupDateTime_Analysis: 261,801 rows match
+PASS | PickupDate_Analysis: 261,801 rows match
+PASS | PickupMonthNumber: 261,801 rows match
+PASS | LatePickupFlag: 261,801 rows match
+PASS | LateDelayMinutes: 261,801 rows match
+PASS | WindowDurationMinutes: 261,801 rows match
+PASS | RegionAOIKey: 261,801 rows match

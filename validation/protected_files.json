@@ -1,0 +1,12 @@
+{
+  "review_date": "2026-11-27",
+  "comparison": "byte-for-byte against frozen latest input ZIP, explicitly selected by owner",
+  "input_zip_sha256": "1410e41ccfd26e1029c93a7c7e7e101b620570f63263922761a8bbb21de23794",
+  "unchanged": {
+    "dashboard/LaDe_Pickup_Investigation.pbix": "96057d8d8fafc728815c08753cbe505fb6aee47e804148ee99217207eb40e8f8",
+    "powerbi/calculated-columns.dax": "fc53cb5d2271b0cab20f6100f2c00dc9841f59c5c5b45667cdcead4a3cea9aed",
+    "powerbi/calculated-tables.dax": "53b58bd6cd48d2c61aa3203c7b974e486490ec3f7df011163cc721f5d6955418",
+    "powerbi/FactPickup.m": "9e2ded32902a5538cba5f65af1b269c7b185a0a44f10e37fd13a368aa6fff097",
+    "powerbi/measures.dax": "6467d7023778e7a1e0b662aba34bc39b331c88d6dbca955601109178a429ae87"
+  }
+}

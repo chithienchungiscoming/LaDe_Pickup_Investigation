@@ -1,0 +1,51 @@
+{
+  "rows_compared": 261801,
+  "join_key": "order_id",
+  "timestamp_comparison": "Rounded to whole seconds to remove sub-microsecond decoder artifacts; source timestamps have whole-second precision.",
+  "columns": [
+    {
+      "column": "AcceptDateTime_Analysis",
+      "mismatches": 0
+    },
+    {
+      "column": "WindowStartDateTime_Analysis",
+      "mismatches": 0
+    },
+    {
+      "column": "WindowEndDateTime_Analysis",
+      "mismatches": 0
+    },
+    {
+      "column": "PickupDateTime_Analysis",
+      "mismatches": 0
+    },
+    {
+      "column": "PickupDate_Analysis",
+      "mismatches": 0
+    },
+    {
+      "column": "PickupMonthNumber",
+      "mismatches": 0
+    },
+    {
+      "column": "LatePickupFlag",
+      "mismatches": 0
+    },
+    {
+      "column": "LateDelayMinutes",
+      "mismatches": 0
+    },
+    {
+      "column": "WindowDurationMinutes",
+      "mismatches": 0
+    },
+    {
+      "column": "RegionAOIKey",
+      "mismatches": 0
+    }
+  ],
+  "pbixray_version": "0.15.5",
+  "review_date": "2026-11-27",
+  "evidence": "model_comparison_run.txt",
+  "source_sha256": "ac5b9f76605b544bd19d79703d137c8656c5395dfaeeb297e3b10ea6b30c3eb1"
+}
