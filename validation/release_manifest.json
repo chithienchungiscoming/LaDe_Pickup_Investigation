@@ -1,7 +1,7 @@
 {
   "release": "LaDe GitHub publication package",
   "pbix_path": "dashboard/LaDe_Pickup_Investigation.pbix",
-  "pbix_sha256": "96057d8d8fafc728815c08753cbe505fb6aee47e804148ee99217207eb40e8f8",
+  "pbix_sha256": "40d4c37d43e36e59c3cf77b1b66f252f47e2bc55e00fb24919a660f544c37dd2",
   "source_csv_sha256": "ac5b9f76605b544bd19d79703d137c8656c5395dfaeeb297e3b10ea6b30c3eb1",
   "source_rows": 261801,
   "source_columns": 19,
@@ -10,7 +10,7 @@
   "desktop_refresh_tested": false,
   "review_date": "2026-11-27",
   "input_zip_sha256": "1410e41ccfd26e1029c93a7c7e7e101b620570f63263922761a8bbb21de23794",
-  "identity_basis": "Latest input ZIP selected by user; PBIX copied without modification",
+  "identity_basis": "Owner-confirmed final PBIX; SHA-256 calculated from the repository download",
   "inherited_pbix_sha256": "698208602dec0b0222e1929f9865f15170df4e0e4caaf29314eb5d54f62b701d",
   "inherited_manifest_mismatch": true
 }
