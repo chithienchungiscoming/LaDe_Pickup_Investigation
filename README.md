@@ -26,6 +26,31 @@ The web case study presents the findings in a browser. A public interactive Powe
 | Median delay among late pickups | **63 min** |
 | Total minutes beyond pickup deadlines | **71,025** |
 
+## Power BI Report Preview
+
+### Regional concentration — full period
+
+![Power BI regional comparison with all months selected: 261,801 observed pickups, 514 late pickups and a 0.1963% sample baseline.](assets/powerbi/sq2-regional.png)
+
+Regions 74, 131 and 122 have the largest positive gaps between late-event share and pickup-volume share in the observed Jilin sample. All months are selected; the comparison retains all 15 regions.
+
+<details>
+<summary>View temporal patterns and operational drill-down</summary>
+
+### Delay persistence — Region 131
+
+![Power BI Region 131 monthly rates above the Jilin sample benchmark in all six months, with 99 late pickups across 67 of 169 observed days.](assets/powerbi/sq3-region131.png)
+
+Region 131 exceeds the corresponding Jilin sample benchmark in all six months. The daily chart displays **2000 as a technical date anchor**, not the historical operating year. These patterns describe recurrence, not a verified root cause.
+
+### Operational drill-down — Region 122 / July
+
+![Power BI Region 122 in July: courier 13636 on July 5 has 31 late pickups out of 62 observed pickups; retained courier-day groups total 72 late out of 200 pickups.](assets/powerbi/sq4-region122-july.png)
+
+With Region 122 and July selected, Courier 13636 records **31 late pickups out of 62** on July 5. The table retains courier–day groups with at least one late pickup: its **72 / 200 total (36%)** is conditional on those groups, not the late rate across all Region 122 pickups in July. The AOI chart and duration chart provide surrounding regional context; they are not restricted to that single courier–day.
+
+</details>
+
 ## Key Findings
 
 ### 1. Late pickups are concentrated beyond what regional volume would suggest
