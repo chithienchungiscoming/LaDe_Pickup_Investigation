@@ -4,6 +4,8 @@ This report supersedes the validation claims shipped in the input ZIP. Checks we
 
 ## Executed
 
+Automated results below apply to the PBIX identified by the SHA-256 recorded in this report.
+
 | Check | Result | Evidence |
 |---|---|---|
 | Input inventory | 33 files inspected. Latest ZIP differs from initial extraction only in PBIX; its inherited PBIX hash is stale | Original ZIP |
