@@ -1,7 +1,7 @@
 # LaDe-P | Pickup Reliability & Investigation Prioritization
 
 **Last-mile pickup operations | Power BI report and web case study**  
-**Scope:** Jilin, China · May–October (actual calendar year not supplied)
+**Scope:** Observed pickup records from 15 regions in Jilin, China · May–October. Source timestamps omit the calendar year.
 
 > **Business question:** Where should logistics operations investigate pickup delays, and which performance gaps are recurring rather than isolated?
 
@@ -9,7 +9,7 @@
 
 Using Cainiao's LaDe-P pickup records, this project examines **how often pickups are late, where delays are disproportionately concentrated, and whether regional gaps persist over time or stem from short incident clusters**. The intended audience is a **Last-Mile Operations Manager** deciding where to begin an investigation.
 
-The analysis moves from the Jilin-wide baseline to regional comparisons, daily patterns, and specific AOI and courier–day records.
+The analysis moves from the baseline across the observed Jilin sample to regional comparisons, daily patterns, and specific area-of-interest (AOI) and courier–day records. An AOI is a location grouping in the dataset.
 
 **Explore the project:** [Live Case Study](https://chithienchungiscoming.github.io/LaDe_Pickup_Investigation/dashboard/) · [Power BI Report](dashboard/LaDe_Pickup_Investigation.pbix) · [Methodology](docs/methodology.md) · [DAX Measures](powerbi/measures.dax) · [Reproduction Guide](docs/reproduction.md)
 
@@ -32,7 +32,7 @@ The web case study presents the findings in a browser. A public interactive Powe
 
 **Regions 74, 131, and 122 contributed 59.14% of all late pickups but handled only 18.14% of observed pickups.**
 
-Region 74 alone accounted for **25.29% of late pickups** against **4.49% of pickup volume**, with a late rate of **1.1062%** versus **0.1963%** across Jilin.
+Region 74 alone accounted for **25.29% of late pickups** against **4.49% of pickup volume**, with a late rate of **1.1062%** versus **0.1963%** across the observed Jilin sample.
 
 These are the three largest positive regional share gaps in the full-period sample. All 15 regions remain in the Power BI comparison; Region 91 also has a positive full-period gap but is not one of these three featured cases.
 
@@ -86,9 +86,9 @@ The report includes a **Navigation** page and four analytical pages:
 - **Late rate:** Late pickups ÷ observed pickups in the selected filter context.
 - **Regional share gap:** Regional share of all late pickups − regional share of all observed pickups, expressed in percentage points.
 - **Delay severity:** Minutes after the pickup deadline; median delay includes **late pickups only**.
-- **Jilin benchmark:** The volume-weighted late rate for the selected period, used for relative comparison—not a contractual SLA.
+- **Jilin benchmark:** Total late pickups divided by total observed pickups across the Jilin sample for the selected period. This is a volume-weighted descriptive comparison, not a contractual SLA.
 
-SQ4 retains courier–day groups with at least one late pickup. Across the full dataset, these groups contain **514 late pickups out of 6,827 observed pickups (7.5289%)**, rather than the Jilin-wide baseline of 514/261,801 (0.1963%). Further Region, Month, or AOI selections change the relevant filter context.
+SQ4 retains courier–day groups with at least one late pickup. Across the full dataset, these groups contain **514 late pickups out of 6,827 observed pickups (7.5289%)**, rather than the baseline across the full observed Jilin sample of 514/261,801 (0.1963%). Further Region, Month, or AOI selections change the relevant filter context.
 
 The Power BI model uses a pickup-level **FactPickup** table and **Date, Region, AOI, and Courier** dimensions, with a Region–AOI key for unambiguous grouping.
 
@@ -96,7 +96,8 @@ Core counts and selected regional, temporal, and courier–day findings were ind
 
 ## Scope and Limitations
 
-- The actual operating year is unavailable. **2000 is a technical date anchor**, not the historical year of these records.
+- Source timestamps contain month, day and time but no calendar year. The preparation script and saved Power BI model use **2000 solely as a technical date anchor**. This project does not assign a historical year or interpret weekdays, holidays or year-over-year trends.
+- The findings apply to the observed Jilin sample; they do not establish performance across all pickup operations in Jilin or Cainiao.
 - The results are **observational**. Regional or courier–day associations do not establish causes, responsibility, or preventable delay.
 - The Jilin benchmark is descriptive, not an operator-defined SLA; cumulative delay minutes do not represent verified financial or labor costs.
 - No intervention was tested, so **improvements or savings are not claimed**.
@@ -104,7 +105,8 @@ Core counts and selected regional, temporal, and courier–day findings were ind
 
 ## Data Source and Credits
 
-- **Dataset:** [Cainiao-AI / LaDe-P — pickup_jl](https://huggingface.co/datasets/Cainiao-AI/LaDe-P).
+- **Dataset overview:** [Cainiao-AI / LaDe-P](https://huggingface.co/datasets/Cainiao-AI/LaDe-P).
+- **Original CSV used for reproduction:** [pickup_jl.csv](https://huggingface.co/datasets/Cainiao-AI/LaDe/blob/main/pickup/pickup_jl.csv).
 - **Research:** Wu, L., et al. [*LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry*](https://arxiv.org/abs/2306.10675).
 - **Original project:** [wenhaomin/LaDe](https://github.com/wenhaomin/LaDe).
 
@@ -112,15 +114,24 @@ This is an independent analysis of the published dataset, **not an official Cain
 
 ## Reproduce the Source and Evidence
 
-Python 3.9+; no third-party packages are required for the two commands below. Obtain the original `pickup_jl.csv` from the linked dataset first.
+Python 3.9+; the commands below use only the standard library.
+
+1. Download the original [pickup_jl.csv](https://huggingface.co/datasets/Cainiao-AI/LaDe/blob/main/pickup/pickup_jl.csv) using the file page's Download button.
+2. Create `data/raw/` and save the file as `data/raw/pickup_jl.csv`.
+3. Use the original CSV, not a CSV converted from the LaDe-P Parquet distribution. Validation checks the exact source-file SHA-256; re-exporting the data can change that checksum.
+4. From the repository root, run:
 
 ```bash
-python scripts/prepare_pickup_jl.py data/raw/pickup_jl.csv
 python validation/verify_pickup_jl.py data/raw/pickup_jl.csv
+python scripts/prepare_pickup_jl.py data/raw/pickup_jl.csv
 ```
 
-Then connect `FactPickup` in Power Query to `data/processed/pickup_jl_powerbi_ready.csv`.
+Expected source: **261,801 records and 19 columns**.
 
-See the [Reproduction and Refresh Guide](docs/reproduction.md) for detailed instructions. The exported DAX/M files document the saved model; the Python preparation script generates its input, not the entire PBIX report.
+The preparation script produces `data/processed/pickup_jl_powerbi_ready.csv` with **29 columns**, retaining all source rows and adding ten analytical fields.
+
+To refresh the report, open a working copy of the PBIX and update the FactPickup source path. See the [Reproduction and Refresh Guide](docs/reproduction.md).
+
+The exported DAX/M files document the saved model. The Python script prepares its data input; it does not rebuild the complete Power BI report.
 
 Source-data reconciliation, saved-model checks, and release validation are documented in the [Validation Report](validation/validation_report.md).
