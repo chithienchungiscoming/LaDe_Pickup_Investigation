@@ -1,0 +1,40 @@
+name: Check publication package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Check PBIX identity and local links
+        run: python validation/check_package.py
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/prepare_pickup_jl.py validation/verify_pickup_jl.py
+
+      - name: Test data preparation
+        run: python validation/test_preparation.py
+
+      - name: Test website configuration and embed fallback
+        run: node validation/check_embed_config.cjs
